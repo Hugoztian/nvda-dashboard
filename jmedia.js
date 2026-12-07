@@ -46,6 +46,16 @@ function body(J){const items=vis(J);st.list=items;let h='';
 function chips(J){const c={all:J.items.length};J.items.forEach(i=>c[i.type]=(c[i.type]||0)+1);
  return [['all','All']].concat(TYPES).map(t=>`<button type="button" class="jm-chip ${st.f===t[0]?'on':''}" data-f="${t[0]}" aria-pressed="${st.f===t[0]}">${t[1]}<small>${c[t[0]]||0}</small></button>`).join('')}
 function draw(){const J=D(),r=document.getElementById('jm-root');if(!J||!r)return;r.querySelector('.jm-chips').innerHTML=chips(J);r.querySelector('.jm-list').innerHTML=body(J)}
+
+window.placeJmDoc=function(show){
+  const doc=document.getElementById('jm-doc'), hold=document.getElementById('jm-doc-hold');
+  if(!doc)return;
+  const v=doc.querySelector('video');
+  if(!show){doc.hidden=true;if(v&&!v.paused)v.pause();if(hold&&doc.parentNode!==hold)hold.appendChild(doc);return}
+  const root=document.getElementById('jm-root');if(!root){doc.hidden=true;return}
+  const grid=root.parentNode;if(grid&&doc.parentNode!==grid)grid.insertBefore(doc,root);
+  doc.hidden=false;
+};
 window.S_jmedia=function(){const J=D();css();if(!J)return '';st.f='all';st.all={};
  const n=t=>J.items.filter(i=>i.type===t).length;
  return `<div class="grid"><div class="card c12" id="jm-root"><h3>Jensen investigation & hearings: media <small>${J.items.length} items · newest first by event · as of ${esc(J.asof)} SGT</small></h3>

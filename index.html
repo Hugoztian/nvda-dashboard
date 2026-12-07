@@ -2,11 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NVIDIA (NVDA) Dashboard · © 2026 Hugo Tian</title><meta name="author" content="Hugo Tian"><meta name="copyright" content="© 2026 Hugo Tian. All rights reserved.">
 <meta name="description" content="NVIDIA (NASDAQ: NVDA) investor dashboard: live price, financials, platforms & demand, Street guidance, ownership, media and SEC feed.">
-<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="favicon.png?v=1796608038"><link rel="apple-touch-icon" href="icon-180.png?v=1796608038">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="favicon.png?v=1796624084"><link rel="apple-touch-icon" href="icon-180.png?v=1796624084">
 <script>(function(){var d=document.documentElement;d.dataset.lang='en';
 var t=null;try{t=localStorage.getItem('nvda-theme')}catch(e){}if(t==='light'||t==='dark')d.dataset.theme=t})();</script>
 <script src="vendor/chart.umd.min.js"></script>
-<script src="data.js?v=1796608038"></script><script src="board.js?v=1796608038"></script><script src="tx.js?v=1796608038"></script><script src="x_feed.js?v=1796608038"></script><script src="extra.js?v=1796608038"></script>
+<script src="data.js?v=1796624084"></script><script src="board.js?v=1796624084"></script><script src="tx.js?v=1796624084"></script><script src="x_feed.js?v=1796624084"></script><script src="extra.js?v=1796624084"></script>
 <style>
 :root{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;--bg:#f5f5f7;--panel:#fff;--line:rgba(0,0,0,.06);--txt:#1d1d1f;--mut:#6e6e73;--acc:#5e9400;--accsoft:rgba(118,185,0,.12);--glass:rgba(251,251,253,.8);--pos:#1d8a3a;--neg:#d70015;--shadow:0 1px 1px rgba(0,0,0,.02),0 2px 12px rgba(0,0,0,.035)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--panel:#161617;--line:rgba(255,255,255,.08);--txt:#f5f5f7;--mut:#a1a1a6;--acc:#76b900;--accsoft:rgba(118,185,0,.16);--glass:rgba(22,22,23,.8);--pos:#30d158;--neg:#ff453a;--shadow:none}}
@@ -46,9 +46,10 @@ footer{max-width:1200px;margin:0 auto;padding:24px;color:var(--mut);font-size:12
 .cm-p h3{padding-right:36px}.cm-ch{position:relative;height:min(52vh,460px)}.cm-tw{max-height:34vh;overflow:auto;margin-top:14px;border-top:1px solid var(--line)}.cm-tw th{position:sticky;top:0;background:var(--panel)}.cm-d{color:var(--mut);font-size:12px}
 .cm-s{font-size:12px;color:var(--mut);margin:6px 0 0}.cm-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.cm-btn{font:inherit;font-size:12px;padding:6px 12px;border-radius:980px;border:1px solid var(--line);background:var(--accsoft);color:var(--acc);cursor:pointer;text-decoration:none!important}
 @media(max-width:560px){.cm-p{width:100vw;max-height:100vh;height:100vh;border-radius:0;top:0;left:0;transform:none;padding:16px}.cm-ch{height:42vh}.keys .c3{grid-column:span 6}.keys .k .v{font-size:20px}}.bl{border-left:4px solid var(--acc);background:var(--accsoft);border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 12px}.bl.ob{border-left-color:var(--mut);background:transparent;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.bl .bh{font-weight:600;margin-bottom:6px}.bl blockquote{margin:0 0 8px;color:var(--txt);font-style:normal;border-left:none;padding:0;font-size:13px}.bl .vr{font-size:11.5px;color:var(--mut);margin:-2px 0 6px}.bl .df{margin:8px 0 0;font-size:12.5px;padding:6px 10px;border-radius:8px;background:#fff1d6;color:#7a4800}.bl .jm{margin:0;font-size:13px}.gn{border:2px solid var(--acc);border-radius:12px;padding:8px 14px;margin:0 0 12px;background:var(--accsoft)}.gn ul{margin:0;padding-left:18px}.gn li{margin:4px 0;font-size:13.5px}.lg{margin:18px 0 8px;font-size:15px}.stbox ul.week{margin-bottom:10px}@media(max-width:560px){nav a{padding:6px 7px;font-size:11.5px}}
+/* Documentary on Board & governance (moved into #jm-root by placeJmDoc). Same player classes as Overview. */#jm-doc-hold{display:none}#jm-doc .ov-player{max-width:960px}
 /* Overview intro video: sits under Last updated, above key cards; Overview tab only */.ov-vid{margin:16px 0 0}.ov-vid h3{margin:0 0 12px}.ov-player{max-width:960px}.ov-player video{width:100%;height:auto;display:block;border-radius:12px;background:#000}.ov-desc{color:var(--mut);margin:12px 0 0;font-size:13px;line-height:1.5;max-width:960px}.ov-src{margin-top:8px;font-size:12px;color:var(--mut);max-width:960px}.ov-src summary{cursor:pointer;color:var(--acc);font-weight:600;width:max-content}.ov-src summary:hover{text-decoration:underline}.ov-src ul{margin:8px 0 0;padding-left:18px}.ov-src li{margin:4px 0;line-height:1.45}.ov-src-note{margin:8px 0 0;font-size:11.5px}
 </style></head><body>
-<header><div class="bar"><a class="brand" href="#overview"><img src="seal.png?v=1796608038" alt="">NVDA</a><nav id="nav"></nav>
+<header><div class="bar"><a class="brand" href="#overview"><img src="seal.png?v=1796624084" alt="">NVDA</a><nav id="nav"></nav>
 <button class="btn" id="theme" title="Theme">◐</button></div></header>
 <div class="hero"><h1 id="h1"></h1><p id="sub"></p><p id="upd" style="margin:.3em 0 0;font-size:.85em;opacity:.75"></p>
 <div id="ov-vid" class="card ov-vid" hidden>
@@ -68,8 +69,63 @@ footer{max-width:1200px;margin:0 auto;padding:24px;color:var(--mut);font-size:12
 <p class="ov-src-note">Figures checked 7 Dec 2026 (SGT). NVIDIA's fiscal year ends in late January (FY2026 = year ended 25 January 2026). Sample overview video.</p>
 </details>
 </div></div>
+
+<div id="jm-doc-hold">
+<div id="jm-doc" class="card c12 jm-doc" hidden>
+<h3>Documentary: Jensen Huang, the investigations and the hearings (10 min)</h3>
+<div class="ov-player"><video controls preload="metadata" playsinline poster="assets/video/jensen_hearings.jpg" src="assets/video/jensen_hearings.mp4" title="Documentary: Jensen Huang, the investigations and the hearings (10 min)">Sorry, your browser does not play this video. <a href="assets/video/jensen_hearings.mp4">Download the MP4</a>.</video></div>
+<p class="ov-desc">Excerpts from the 3 Dec Senate Banking hearing and Attorney General Todd Blanche’s 6 Dec Sunday interviews. Allegations are attributed to their sources; neither Jensen Huang, NVIDIA nor Alice Huang has been charged.</p>
+<details class="ov-src"><summary>Sources</summary>
+<p>From the documentary’s source and fact-check log (7 Dec 2026). An allegation is attributed to whoever made it and is never stated as fact. Nobody in this story has been charged.</p>
+<p><b>Footage used</b></p>
+<ul>
+<li>Senate Banking hearing, 3 Dec 2026 (10 clips) — FOX 2 Detroit full-hearing stream, <a href="https://www.fox2detroit.com/video/fmc-o4jfigg38pw3j8jy" target="_blank" rel="noopener">fox2detroit.com</a>. (The brief’s WSJ and CNBC YouTube copies were blocked by a bot check. FOX time is about 95 seconds behind the WSJ stream. Cuts were transcribed and checked by ear.)</li>
+<li>Attorney General Todd Blanche, Meet the Press, 6 Dec — NBC News official interview, <a href="https://www.nbcnews.com/meet-the-press/video/todd-blanche-says-he-doesn-t-believe-jensen-huang-nvidia-broke-laws-full-interview-274736709978" target="_blank" rel="noopener">full interview</a>. Transcript: <a href="https://www.nbcnews.com/meet-the-press/transcripts/meet-press-december-6-2026-rcna613090" target="_blank" rel="noopener">Meet the Press, 6 Dec</a>.</li>
+<li>Blanche, Face the Nation, 6 Dec (2 clips) — CBS News official interview. Transcript: <a href="https://www.cbsnews.com/news/todd-blanche-attorney-general-face-the-nation-transcript-12-06-2026/" target="_blank" rel="noopener">Face the Nation, 6 Dec</a>.</li>
+<li>Blanche, This Week, 6 Dec — shown as a quote card only (the ABC page and YouTube upload could not be downloaded). Transcript: <a href="https://abcnews.com/Politics/week-transcript-12-6-26-attorney-general-todd/story?id=138693803" target="_blank" rel="noopener">This Week, 6 Dec</a>.</li>
+</ul>
+<p><b>Claims and their sources</b></p>
+<ul>
+<li>Late Oct: the New York Times reported that US agencies believed Alice Huang (Megaspeed) was aiding Chinese intelligence and had been in contact with Jensen Huang — NYT via Investing.com/Reuters; <a href="https://www.theverge.com/tech/1029338/nvidia-ceo-jensen-huang-china-spy" target="_blank" rel="noopener">The Verge</a>.</li>
+<li>China calls the allegations baseless — CBS News; CNBC.</li>
+<li>Huang admitted an affair (early Nov) — CNBC 5 Nov / 8 Nov; Guardian live 12 Nov.</li>
+<li>8 Nov: the board opened an independent investigation and said it had “no reason to believe” national security or company information was compromised — NVIDIA, <a href="https://nvidianews.nvidia.com/news/statement-from-nvidia-board-of-directors" target="_blank" rel="noopener">Statement from NVIDIA Board of Directors</a>.</li>
+<li>Warren and Coons demanded answers — X posts by @SenWarren and @ChrisCoons, Oct/Nov 2026.</li>
+<li>11 Nov: Huang resigned; Colette Kress became interim CEO — NVIDIA, “NVIDIA announces CEO transition”; Semafor 11 Nov.</li>
+<li>Trump said he would not mind Huang coming back — Guardian, 16 Nov.</li>
+<li>22 Nov: the board unanimously reinstated Huang, citing “input from senior levels of the United States government…” — NVIDIA press release (quote checked against the page).</li>
+<li>1 Dec: closed-door transcribed interview with House Foreign Affairs and China Select leaders; no cameras; more than 11 hours — CNBC 2 Dec; committee press releases.</li>
+<li>4 Dec: transcript released; Chairmen Mast and Moolenaar’s “willful blindness” line (their characterisation); committees’ count of 138 “I do not recall” and 122 “I don’t know” — <a href="https://foreignaffairs.house.gov/news/press-releases/chairmen-mast-and-moolenaar-release-complete-transcript-of-jensen-huang-transcribed-interview" target="_blank" rel="noopener">HFAC press release</a>; The Hill.</li>
+<li>Rep. Meeks: “Mr. Huang admitted under oath that he now agrees…” and later that Huang did not say he knew of the smuggling — Meeks statement via CNBC, 2 Dec.</li>
+<li>White House lawyers gave Huang’s team guidance — <a href="https://www.politico.com/news/2026/12/04/white-house-lawyers-provided-guidance-to-huangs-team-ahead-of-hill-appearance-01194779" target="_blank" rel="noopener">Politico, 4 Dec</a>; X @kyledcheney (labelled REPORT in the film).</li>
+<li>2 Dec: Teter interview; Mast said Teter contradicted Huang; Meeks said Teter testified that Alice Huang asked for a job during the China trip — CBS News; HFAC takeaways; Meeks statement; The Verge.</li>
+<li>Lutnick agreed to testify publicly on 17 Dec; Senate Banking authorised a subpoena — CNBC 2 Dec; Cantwell release; The Hill.</li>
+<li>Senate hearing lines (all real clips) — FOX 2 video, transcribed and checked by ear; cross-checked against the TechPolicy.Press transcript and Huang’s written testimony (Senate Banking PDF).</li>
+<li>Late 10-Q (Form 12b-25) — <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm" target="_blank" rel="noopener">SEC NT 10-Q</a>; CBS, CNBC and Axios, 4 Dec.</li>
+<li>NVDA closed at $138.81, down $11.76 (−7.81%) from $150.57 on Friday 4 Dec 2026, day’s low $136.51. Reported drivers were the expected late 10-Q and a WSJ report that OpenAI missed an internal revenue target — Bloomberg, Investing.com/Reuters, MarketBeat, BBC (checked 7 Dec 2026).</li>
+<li>Plaintiffs’ lawyer: “Wow, this is a gold mine.” — Bloomberg, 5 Dec (labelled PLAINTIFFS’ LAWYER in the film).</li>
+<li>Blanche, 6 Dec, all three Sunday shows — NBC, CBS and ABC official transcripts above; CNBC, 6 Dec.</li>
+<li>CIA Director Ratcliffe: the agency identified national-security concerns about Alice Huang and handed off to domestic law enforcement — Business Times, 5 Dec; CBS.</li>
+<li>CBS (unnamed sources): DOJ examining possible FARA / 18 U.S.C. 951 violations by Alice Huang; DOJ did not comment; she has not been charged — CBS News, 7 Dec SGT; Bloomberg Law; Straits Times.</li>
+<li>10 Dec House Intelligence session is classified and closed; Politico reported no plan to release any of it — CBS; Politico, 4 Dec.</li>
+<li>Chairman Scott: “who knew what, and when they knew it” is paraphrased in the narration, not shown as a quote — X @SenatorTimScott, 3 Dec.</li>
+</ul>
+<p><b>Quote checks against the audio</b></p>
+<ul>
+<li>Warner clip: on the audio Huang says “delighted if I would come back.” The caption uses the spoken words, not the brief’s “come back as the CEO.”</li>
+<li>Apology: the audio says “I’m deeply sorry”; the caption follows it.</li>
+<li>Kennedy: the audio says “I got to ask you”; the caption follows it.</li>
+<li>Red flags: the end of Huang’s answer is unclear on the FOX audio, so the clip and caption stop at “No red flags from our work with Megaspeed was ever raised...”</li>
+<li>Blanche on Face the Nation: the audio says “…that, that is, it’s a phenomenal American company…”, which differs slightly from CBS’s official transcript; the caption follows the audio.</li>
+<li>A Meet the Press line in an earlier brief (“We don’t have evidence that Nvidia is violating our criminal laws and we do view them as a good corporate citizen”) could not be found in the official transcript and is not used.</li>
+<li>The This Week card (“absolutely not. We don’t.”) is verbatim from ABC’s official transcript and is labelled as such, because the footage was not obtained.</li>
+</ul>
+<p class="ov-src-note">Source log dated 7 Dec 2026 (SGT). 10 minutes 13 seconds, 720p. The 1080p master is not hosted on this page.</p>
+</details>
+</div>
+</div>
 <main id="main"></main>
 <footer id="foot"></footer>
-<script src="built.js?v=1796608038"></script><script>(function(){var e=document.getElementById('upd');if(e&&window.BUILT_SGT)e.textContent='Last updated: '+window.BUILT_SGT;})()</script>
-<script src="jmedia.js?v=1796608038"></script><script src="app.js?v=1796608038"></script>
+<script src="built.js?v=1796624084"></script><script>(function(){var e=document.getElementById('upd');if(e&&window.BUILT_SGT)e.textContent='Last updated: '+window.BUILT_SGT;})()</script>
+<script src="jmedia.js?v=1796624084"></script><script src="app.js?v=1796624084"></script>
 </body></html>
