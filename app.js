@@ -59,6 +59,21 @@ const E2=window.NVDA_X2,CU=E2.cur;const NUM=i=>'①②③④⑤⑥⑦⑧⑨⑩'[
 const nextGuide=D.guide[D.guide.length-1];
 
 const SGTF=s=>{if(!s)return'—';const d=new Date(/[T ]\d\d:\d\d(?!.*(Z|[+-]\d\d:?\d\d)$)/.test(s)&&!/T/.test(s)?s.replace(' ','T')+'Z':s);return isNaN(d)?s:d.toLocaleString('en-GB',{timeZone:'Asia/Singapore',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}).replace(/ am$/i,' AM').replace(/ pm$/i,' PM')+' SGT'};
+function OV_VIDEO(){return `<div class="card ov-vid"><h3>Why Nvidia became the AI gold rush's shovel seller</h3>
+<div class="ov-player"><video controls preload="metadata" playsinline poster="assets/video/nvidia_overview.jpg" src="assets/video/nvidia_overview.mp4" title="Why Nvidia became the AI gold rush's shovel seller">Sorry, your browser does not play this video. ${link('assets/video/nvidia_overview.mp4','Download the MP4')}.</video></div>
+<p class="ov-desc">In the AI gold rush, Nvidia became the leading shovel seller: its data-center business alone brought in $107.6 billion in the quarter ended October 2026. This 4-minute overview traces that path from CUDA in 2006 to today's platform — and the concentration, custom-chip and export-control risks that come with it. Not financial advice.</p>
+<details class="ov-src"><summary>Sources</summary>
+<ul>
+<li>Q3 FY27 data-center revenue $107.6bn, +110% year on year; GAAP gross margin 74.8%; Q4 outlook assumes no China data-center compute — ${link('https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027','NVIDIA Q3 FY27 release')}; ${link('https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm','8-K CFO commentary')}.</li>
+<li>Data-center revenue FY2026 / FY2025 / FY2024: $193.7bn / $115.2bn / $47.5bn — ${link('https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/R85.htm','10-K FY2026 XBRL')}; ${link('https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/','Q4/FY2026 release')}.</li>
+<li>Data-center revenue FY2023 / FY2022: $15.0bn / $10.6bn — ${link('https://www.sec.gov/Archives/edgar/data/1045810/000104581023000014/q4fy23cfocommentary.htm','Q4 FY23 CFO commentary')}.</li>
+<li>Customer concentration (one direct customer 22%, another 14% of FY2026 revenue) and a $4.5bn H20 export-control charge — ${link('https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm','NVIDIA 10-K FY2026')}.</li>
+<li>CUDA announced November 2006; Nvidia's November 2026 claim of more than 11 million developers; AlexNet (2012) trained on two GeForce GTX 580s — ${link('https://blogs.nvidia.com/blog/20-years-cuda/','NVIDIA, 20 years of CUDA')}; ${link('https://www.jonpeddie.com/news/cuda-turns-20-with-11-million-developers/','Jon Peddie')}.</li>
+<li>AI-accelerator revenue share of “roughly three quarters” is a 2026 third-party estimate (methods vary), not an audited census.</li>
+<li>AMD’s multi-gigawatt OpenAI supply deal (6 GW, announced October 2025) — company announcement, October 2025.</li>
+</ul>
+<p class="ov-src-note">Figures checked 7 Dec 2026 (SGT). NVIDIA's fiscal year ends in late January (FY2026 = year ended 25 January 2026). Sample overview video.</p>
+</details></div>`;}
 function KEYS(){return `<div class="grid keys"><div class="card k c3"><div id="lq" class="lq" aria-live="polite"><div class="lbl lq-top"><span class="lq-sess"><i class="lq-dot"></i><span id="lq-sl">${'Connecting to live quote…'}</span></span></div><div class="lq-row"><span class="lq-k" id="lq-k"></span><span class="v lq-px" id="lq-px">—</span><span class="lq-ch" id="lq-ch"></span></div><div class="s" id="lq-sub"></div><div class="lq-cap" id="lq-cap"></div></div></div>
  ${card('c3','Market cap',T$(mcap),`${(D.so/1e9).toFixed(2)}bn shares (${D.so_date})`)}
  ${card('c3','2026 year to date',pm(ytd),'vs last 2025 close',sg(ytd))}
@@ -74,7 +89,7 @@ function S_overview(){const dc=D.pr.hl;
  const coming=box('c6','Coming up'+` <small>catalysts, soonest first</small>`,`<ul class="tk">${CAT.map(c=>`<li><b>${c.w}</b> · ${c.t} — ${link(c.u,c.s)}</li>`).join('')}</ul>`,['Firmly scheduled or company-stated items only; times in SGT.']);
  const major=W.filings.some(f=>/^(8-K|10-Q|10-K)/.test(f.form));
  const week=`<div class="grid as">${box('c6 wncard',"What's new this week"+` <small>${W.from} → ${W.to.slice(0,10)} (SGT dates)</small>`,wl.length?`<ul class="tk week">${wl.join('')}</ul>`:`<p>Nothing material this week.</p>`,[major?'':'No new 8-K, 10-Q or 10-K this week; financial figures elsewhere are unchanged.','Newest first. Items from the last 48 hours are in NVIDIA green with a 48h badge; older items in the 7-day window are grey.',`Headlines from the daily news scan (Mon–Sat); filings and posts built at build time from the SEC EDGAR submissions feed (all forms) and @JensenHuang posts (X, fetched ${W.x_fetched}). 7-day window.`].filter(Boolean))}${coming}</div>`;
- // Summary cards stay under Last updated. Overview heading, then the week feed beside Coming up, then takeaways and the relative chart. The live price chart is on Financials.
+ // Overview intro video sits under Last updated and above the key cards (Overview tab only). Then key cards, Overview heading, What's new beside Coming up, takeaways and the relative chart, then Revenue & margins. The live price chart is on Financials.
 
  const takeaways=`<div class="grid">${box('c6',`Key takeaways · ${fq(last.end)} press release`,(D.pr.quote?`<blockquote>${D.pr.quote} — ${D.pr.quote_by||'Jensen Huang'}</blockquote>`:'')+`<ul class="tk">${tk}</ul>`,[`Quoted from NVIDIA's ${link(D.pr.url,'press release')} (filed ${D.pr.filed}); kept in the original English.`])}
  ${box('c6','1-year relative performance',cv('cRel'),['Rebased to 100 one year ago; build-time daily closes. S&P 500 = ^GSPC.'])}</div>`;
@@ -338,7 +353,7 @@ const S={overview:S_overview,fin:()=>S_fin()+S_cash()+S_val(),business:()=>S_seg
 let cur='';function render(){closeChart();let h=(location.hash||'#overview').slice(1);if(REDIR[h]){history.replaceState(null,'','#'+REDIR[h]);h=REDIR[h]}cur=S[h]?h:'overview';charts.splice(0).forEach(c=>c.destroy());
  document.getElementById('nav').innerHTML=TABS.map(t=>`<a href="#${t[0]}" class="${t[0]===cur?'on':''}">${t[1]}</a>`).join('');
  document.getElementById('h1').textContent='NVIDIA (NVDA) Dashboard';document.getElementById('sub').textContent='NASDAQ: NVDA · AI computing · figures from SEC filings unless noted';
- document.getElementById('main').innerHTML=KEYS()+`<section class="on">${S[cur]()}</section>`;(CH[cur]||(()=>{}))();setTimeout(liveQuote,0);
+ document.getElementById('main').innerHTML=(cur==='overview'?OV_VIDEO():'')+KEYS()+`<section class="on">${S[cur]()}</section>`;(CH[cur]||(()=>{}))();setTimeout(liveQuote,0);
  document.getElementById('foot').textContent='© 2026 Hugo Tian. All rights reserved.';
  document.title='NVIDIA (NVDA) Dashboard · © 2026 Hugo Tian';const a=document.querySelector('nav a.on');a&&a.scrollIntoView({block:'nearest',inline:'center'})}
 document.getElementById('theme').onclick=()=>{const c=doc.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');doc.dataset.theme=c==='dark'?'light':'dark';try{localStorage.setItem('nvda-theme',doc.dataset.theme)}catch(e){}render()};
